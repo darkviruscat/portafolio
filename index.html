@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio 25 | Juan Francisco Borja</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+/* COLORES: cámbialos aquí */
+:root{--fondo:#2b1a8a;--tarjeta:#21146b;--celeste:#52acd0;--linea:#4a78c8;--texto:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fondo);color:var(--texto);font-family:Outfit,Arial,sans-serif;text-align:center}
+/* Si exportas tu fondo de Figma como fondo.jpg, aparecerá solo */
+body{background-image:url("fondo.jpg");background-size:cover;background-attachment:scroll}
+.contenido{max-width:1180px;margin:auto;padding:36px 16px 40px}
+header{display:flex;flex-direction:column;align-items:center;gap:20px}
+h1{font-size:clamp(68px,22vw,128px);font-weight:800;line-height:.8;text-align:left}
+h1 small{display:block;color:var(--celeste);font-weight:300;font-size:.19em;letter-spacing:.06em;margin-bottom:.6em}
+h1 .porta{display:block;color:var(--fondo);-webkit-text-stroke:5px #fff;paint-order:stroke fill}
+h1 .folio{display:block;color:var(--celeste)}
+h1 .anio{display:block;text-align:right;font-size:.45em}
+.logo{width:170px;height:auto}
+.separador{display:flex;align-items:center;gap:28px;margin:36px 0 24px}
+.separador::before,.separador::after{content:"";flex:1;height:1px;background:var(--linea)}
+.separador a{color:#fff;text-decoration:none;font-size:11px}
+.separador span{display:block;width:32px;height:32px;border:2px solid #fff;border-radius:50%;margin:0 auto 6px;line-height:26px;font-size:18px}
+.bio{max-width:1120px;margin:0 auto 32px;line-height:1.5}
+.bio strong{color:var(--celeste)}
+.tarjetas{display:grid;gap:24px;align-items:start}
+.tarjeta{background:var(--tarjeta);border-radius:16px;padding:30px 28px 20px}
+h2{font-size:27px;margin-bottom:18px}
+.fila{display:flex;align-items:center;gap:12px;min-height:56px;text-align:left}
+.fila p{flex:1}
+.icono{width:40px;height:40px;border:1.5px solid #fff;border-radius:8px;display:grid;place-items:center;color:#fff}
+.icono:hover,.boton:hover{background:#fff;color:var(--fondo)}
+a:focus-visible{outline:3px solid var(--celeste);outline-offset:3px}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6}
+.cierre h3{color:var(--celeste);font-size:18px;margin-bottom:12px}
+.boton{display:inline-block;background:var(--celeste);color:var(--fondo);padding:14px 36px;border-radius:8px;text-decoration:none;font-size:18px}
+footer{font-size:11px;margin-top:28px}
+/* TABLET */
+@media(min-width:800px){
+  header{flex-direction:row;justify-content:center;gap:90px}
+  .contenido{padding-inline:56px}
+  .tarjetas{grid-template-columns:repeat(2,minmax(0,300px));justify-content:start;column-gap:48px}
+  #websites{grid-area:1/1}
+  #branding{grid-area:1/2}
+  #apps{grid-area:2/1}
+}
+/* ESCRITORIO */
+@media(min-width:1280px){
+  .tarjetas{grid-template-columns:repeat(3,1fr)}
+  #apps{grid-area:1/3}
+}
+</style>
+</head>
+<body>
+
+<!-- Dibujos de los íconos (no necesitas tocarlos) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="escritorio" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 21h8M12 16v5"/></symbol>
+  <symbol id="movil" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="pdf" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 17c3-2 4-7 3-7s0 5 4 4"/></symbol>
+</svg>
+
+<main class="contenido">
+  <header>
+    <h1><small>JUAN FRANCISCO BORJA</small><span class="porta">PORTA</span><span class="folio">FOLIO</span><span class="anio">25</span></h1>
+    <!-- Exporta tu gato desde Figma como logo.png -->
+    <img class="logo" src="logo.png" alt="Viruscat">
+  </header>
+
+  <div class="separador"><a href="#proyectos"><span>↓</span>¡Descubre más!</a></div>
+
+  <!-- TU PRESENTACIÓN: edita el texto -->
+  <p class="bio">Director de arte licenciado en Dirección y Diseño Gráfico en el Instituto Toulouse Lautrec, especializado en el mundo digital y las redes sociales. <strong>De personalidad creativa y proactiva.</strong> Apasionado por la ilustración digital y los medios interactivos.</p>
+
+  <div class="tarjetas" id="proyectos"></div>
+
+  <div class="separador"><a href="#cv"><span>↓</span>¡Descubre más!</a></div>
+
+  <section class="cierre" id="cv">
+    <h3>¿Quieres saber más?</h3>
+    <!-- Guarda tu CV como cv.pdf en la misma carpeta -->
+    <a class="boton" href="cv.pdf" download>Descarga mi CV</a>
+  </section>
+  <footer>Lima Perú - 2025</footer>
+</main>
+
+<script>
+/* ===== TUS PROYECTOS: EDITA SOLO ESTA PARTE =====
+   Reemplaza cada "#" por el enlace, entre comillas.
+   escritorio, movil y pdf son los íconos que aparecen.
+   Para agregar un proyecto, copia una línea completa. */
+const secciones = [
+  { id:"websites", titulo:"Websites", proyectos:[
+    { nombre:"Cemento Sol", escritorio:"#", movil:"#" },
+    { nombre:"Hito Andino", escritorio:"#", movil:"#" },
+    { nombre:"Genagro", escritorio:"#", movil:"#" },
+    { nombre:"PeruRail - Ecommerce", escritorio:"#", movil:"#" },
+    { nombre:"Team Unacem", escritorio:"#", movil:"#" },
+    { nombre:"Grupo P", escritorio:"#", movil:"#" },
+    { nombre:"ONPE - ETLV", escritorio:"#", movil:"#" },
+  ]},
+  { id:"branding", titulo:"Branding", proyectos:[
+    { nombre:"Nina Gelato", pdf:"#" },
+    { nombre:"Club Brasa", pdf:"#" },
+    { nombre:"Car2Share", pdf:"#" },
+    { nombre:"Municipalidad Ventanilla", pdf:"#" },
+  ]},
+  { id:"apps", titulo:"Apps & Landings", proyectos:[
+    { nombre:"Promperu Turismo Urbano", escritorio:"#" },
+    { nombre:"Car2Share", movil:"#" },
+    { nombre:"Progresol", movil:"#" },
+    { nombre:"Cometa Fest", escritorio:"#" },
+  ]},
+];
+
+/* ===== Desde aquí no necesitas tocar nada ===== */
+document.getElementById("proyectos").innerHTML = secciones.map(s => `
+  <section class="tarjeta" id="${s.id}">
+    <h2>${s.titulo}</h2>
+    ${s.proyectos.map(p => `
+      <div class="fila"><p>${p.nombre}</p>
+        ${["escritorio","movil","pdf"].filter(t => p[t]).map(t =>
+          `<a class="icono" href="${p[t]}" target="_blank" rel="noopener" aria-label="${p.nombre}, ${t}"><svg><use href="#${t}"/></svg></a>`
+        ).join("")}
+      </div>`).join("")}
+  </section>`).join("");
+</script>
+</body>
+</html>
