@@ -54,12 +54,19 @@ footer{font-size:11px;margin-top:28px}
 }
 summary{list-style:none;cursor:pointer;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:0;top:0;font-size:28px;line-height:32px}
-details[open] summary::after{content:"−"}
 @media(min-width:800px){
   summary{pointer-events:none}
   summary::after{display:none}
 }
+  /* Título a la izquierda */
+.tarjeta h2{text-align:left}
+/* Chevron hacia abajo (cerrado) */
+summary::after{content:"";position:absolute;right:4px;top:9px;width:11px;height:11px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);transition:.2s}
+/* Chevron hacia arriba (abierto) */
+details[open] summary::after{transform:rotate(225deg);top:15px}
+/* Tarjeta cerrada con el mismo espacio arriba y abajo */
+details.tarjeta:not([open]){padding-bottom:30px}
+details.tarjeta:not([open]) h2{margin-bottom:0}
 </style>
 </head>
 <body>
